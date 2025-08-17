@@ -416,7 +416,7 @@ document.addEventListener("DOMContentLoaded", () => {
             finalCtx.drawImage(outlineImg, 0, 0);
           }
           const link = document.createElement("a");
-          link.download = `devemu-capture-${currentDevice.name.replace(
+          link.download = `uiframe-capture-${currentDevice.name.replace(
             / /g,
             "-"
           )}.png`;

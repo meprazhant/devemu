@@ -1,11 +1,11 @@
 {
-  "name": "devemu",
-  "version": "1.0.0",
+  "name": "react-uiframe",
+  "version": "1.0.3",
   "description": "A device emulator for responsive web development.",
-  "main": "bin/cli.js",
+  "main": "./bin/cli.js",
   "type": "module",
   "bin": {
-    "uiframe": "./bin/cli.js"
+    "uiframe": "bin/cli.js"
   },
   "scripts": {
     "scss": "sass public/scss:public/css",

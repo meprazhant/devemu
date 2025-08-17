@@ -74,16 +74,6 @@ async function startEmulator() {
     console.log(`   Emulator UI: http://localhost:${emulatorPort}\n`);
   });
 
-  // Auto-close when target project closes
-  const interval = setInterval(async () => {
-    try {
-      await axios.get(targetUrl, { timeout: 1500 });
-    } catch (err) {
-      console.log("\n⚠️ Target project stopped. Shutting down emulator...\n");
-      clearInterval(interval);
-      server.close(() => process.exit(0));
-    }
-  }, 3000);
 }
 
 // --- Run Command ---
