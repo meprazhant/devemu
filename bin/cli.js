@@ -44,7 +44,11 @@ async function startEmulator() {
     const candidatePorts = [3000, 5173, 8080, 4200];
     for (const port of candidatePorts) {
       try {
-        await axios.get(`http://localhost:${port}`, { timeout: 1500 });
+        await axios.get(`http://localhost:${port}`, {
+          timeout: 5000,
+          maxRedirects: 0,
+        });
+
         targetUrl = `http://localhost:${port}`;
         break;
       } catch (err) {}
@@ -72,8 +76,11 @@ async function startEmulator() {
     console.log(`\n🚀 uiframe emulator running!`);
     console.log(`   Previewing: ${targetUrl}`);
     console.log(`   Emulator UI: http://localhost:${emulatorPort}\n`);
+    console.log(
+      `    Not the port you want? Try --port <port> to specify a different one.\n`
+    );
+    console.log(`     ⚙️ npx uiframe start --url <YOUR_URL>`);
   });
-
 }
 
 // --- Run Command ---
