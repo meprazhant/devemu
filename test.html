@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Responsive Test Page</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Arial, sans-serif;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: all 0.3s ease;
+      }
+
+      .status-indicator {
+        padding: 20px 40px;
+        border-radius: 12px;
+        color: white;
+        font-size: 24px;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 20px;
+        min-width: 300px;
+      }
+
+      .viewport-info {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 15px 25px;
+        border-radius: 8px;
+        color: white;
+        font-size: 16px;
+        text-align: center;
+      }
+
+      .content-area {
+        width: 90%;
+        max-width: 1200px;
+        height: 60%;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 18px;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      /* Mobile styles (default) - below 720px */
+      body {
+        background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+      }
+
+      .status-indicator {
+        background: rgba(0, 0, 0, 0.2);
+      }
+
+      .status-indicator::before {
+        content: "🔴 MOBILE VIEW";
+      }
+
+      .content-area {
+        background: linear-gradient(135deg, #4dabf7, #339af0);
+      }
+
+      /* Desktop styles - 720px and above */
+      @media (min-width: 720px) {
+        body {
+          background: linear-gradient(135deg, #51cf66, #40c057);
+        }
+
+        .status-indicator::before {
+          content: "✅ DESKTOP VIEW";
+        }
+
+        .content-area {
+          background: linear-gradient(135deg, #e9ecef, #dee2e6);
+          color: #333;
+        }
+      }
+
+      /* Large desktop styles - 1200px and above */
+      @media (min-width: 1200px) {
+        .status-indicator {
+          font-size: 32px;
+          padding: 30px 60px;
+        }
+
+        .viewport-info {
+          font-size: 18px;
+          padding: 20px 35px;
+        }
+
+        .content-area {
+          font-size: 24px;
+        }
+      }
+
+      /* Extra content for desktop view */
+      .desktop-features {
+        display: none;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        width: 100%;
+        max-width: 800px;
+        margin-top: 30px;
+      }
+
+      .feature-card {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+        color: white;
+        backdrop-filter: blur(10px);
+      }
+
+      @media (min-width: 720px) {
+        .desktop-features {
+          display: grid;
+        }
+
+        .feature-card {
+          background: rgba(0, 0, 0, 0.05);
+          color: #333;
+        }
+      }
+
+      .viewport-width {
+        font-weight: bold;
+        color: #fff;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+      }
+
+      @media (min-width: 720px) {
+        .viewport-width {
+          color: #2d3436;
+          text-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="status-indicator"></div>
+
+    <div class="viewport-info">
+      <div>
+        This page changes from <strong>RED</strong> to
+        <strong>GREEN</strong> when the viewport width is
+        <strong>720px</strong> or greater.
+      </div>
+      <div>
+        Current viewport width:
+        <span class="viewport-width" id="viewport-width">Loading...</span>
+      </div>
+    </div>
+
+    <div class="content-area">
+      <div>
+        <h2 id="view-title">Mobile Layout</h2>
+        <p>This content area shows different layouts based on screen size.</p>
+      </div>
+    </div>
+
+    <div class="desktop-features">
+      <div class="feature-card">
+        <h3>Desktop Feature 1</h3>
+        <p>This card only appears on desktop view</p>
+      </div>
+      <div class="feature-card">
+        <h3>Desktop Feature 2</h3>
+        <p>Enhanced functionality for larger screens</p>
+      </div>
+      <div class="feature-card">
+        <h3>Desktop Feature 3</h3>
+        <p>More space for detailed content</p>
+      </div>
+    </div>
+
+    <script>
+      function updateViewportInfo() {
+        const width = window.innerWidth;
+        const viewportElement = document.getElementById("viewport-width");
+        const titleElement = document.getElementById("view-title");
+
+        if (viewportElement) {
+          viewportElement.textContent = width + "px";
+        }
+
+        if (titleElement) {
+          if (width >= 720) {
+            titleElement.textContent = "Desktop Layout";
+          } else {
+            titleElement.textContent = "Mobile Layout";
+          }
+        }
+      }
+
+      // Update on load
+      updateViewportInfo();
+
+      // Update on resize
+      window.addEventListener("resize", updateViewportInfo);
+
+      // Update frequently to catch any changes
+      setInterval(updateViewportInfo, 100);
+    </script>
+  </body>
+</html>
